@@ -17,7 +17,10 @@ $http = 80,8000,8080,8081,8888
 $ipObj = [System.Net.Dns]::GetHostAddresses($t) | Where-Object { $_.AddressFamily -eq 'InterNetwork' } | Select-Object -First 1
 if (-not $ipObj) { $ipObj = [System.Net.Dns]::GetHostAddresses($t)[0] }
 $ip = $ipObj.IPAddressToString
-Write-Host "Scanning $t ($ip)  ports=$($ports.Count)" -ForegroundColor Cyan
+Write-Host ""
+Write-Host '  Kai_HT  ·  TCP PortScan' -ForegroundColor Cyan
+Write-Host ('  {0} ({1})  ·  {2} ports' -f $t, $ip, $ports.Count) -ForegroundColor DarkGray
+Write-Host ""
 foreach ($p in $ports) {
     $c = New-Object Net.Sockets.TcpClient
     try {
@@ -43,3 +46,5 @@ foreach ($p in $ports) {
     } catch {
     } finally { $c.Close() }
 }
+Write-Host ""
+Write-Host '  Kai_HT' -ForegroundColor DarkGray
