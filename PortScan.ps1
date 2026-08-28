@@ -218,6 +218,23 @@ function Get-PortList {
     }
 }
 
+function Write-KaiHTMark {
+    $logo = @'
+  _  __      _     _   _ _____
+ | |/ /__ _ (_)   | |_| |_   _|
+ | ' </ _` || |   |  _  | | |
+ |_|\_\__,_||_|   |_| |_| |_|
+'@
+    Write-Host ""
+    foreach ($line in ($logo -split "`r?`n")) {
+        if ($line.Trim().Length -gt 0) {
+            Write-Host $line -ForegroundColor Cyan
+        }
+    }
+    Write-Host '         TCP PortScan' -ForegroundColor DarkGray
+    Write-Host ""
+}
+
 function Infer-ServiceFromBanner {
     param([string]$Banner, [string]$Fallback)
     if ([string]::IsNullOrWhiteSpace($Banner)) { return $Fallback }
@@ -364,11 +381,14 @@ if (-not $PSBoundParameters.ContainsKey('Threads')) {
 $scanIp   = $resolved.Primary
 $scanHost = if ($resolved.Host) { $resolved.Host } else { $Target }
 
-Write-Host ""
-Write-Host ("  Target   : {0}" -f $Target) -ForegroundColor Cyan
-Write-Host ("  Resolved : {0}" -f $scanHost)
-Write-Host ("  Address  : {0}" -f ($resolved.Addresses -join ', '))
-Write-Host ("  Ports    : {0}  timeout={1}ms  threads={2}" -f $portList.Count, $TimeoutMs, $Threads)
+Write-KaiHTMark
+$rule = '  ' + ('-' * 46)
+Write-Host $rule -ForegroundColor DarkGray
+Write-Host ('  {0,-10} {1}' -f 'Target', $Target) -ForegroundColor White
+Write-Host ('  {0,-10} {1}' -f 'Resolved', $scanHost) -ForegroundColor Gray
+Write-Host ('  {0,-10} {1}' -f 'Address', ($resolved.Addresses -join ', ')) -ForegroundColor Gray
+Write-Host ('  {0,-10} {1} ports  ·  {2}ms  ·  {3} threads' -f 'Scan', $portList.Count, $TimeoutMs, $Threads) -ForegroundColor Gray
+Write-Host $rule -ForegroundColor DarkGray
 Write-Host ""
 
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
@@ -456,7 +476,9 @@ if ($sorted.Count -eq 0) {
 }
 
 Write-Host ""
-Write-Host ("  Open {0} / {1} ports  |  {2:n1}s" -f $sorted.Count, $portList.Count, $sw.Elapsed.TotalSeconds) -ForegroundColor Cyan
+Write-Host $rule -ForegroundColor DarkGray
+Write-Host ("  Open {0} / {1}  ·  {2:n1}s  ·  Kai_HT" -f $sorted.Count, $portList.Count, $sw.Elapsed.TotalSeconds) -ForegroundColor Cyan
+Write-Host $rule -ForegroundColor DarkGray
 Write-Host ""
 
 $sorted | ForEach-Object {
