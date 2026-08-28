@@ -19,6 +19,8 @@ if (-not $ipObj) { $ipObj = [System.Net.Dns]::GetHostAddresses($t)[0] }
 $ip = $ipObj.IPAddressToString
 Write-Host ""
 Write-Host '  Kai_HT  ·  TCP PortScan' -ForegroundColor Cyan
+Write-Host '  Author   Kai_HT' -ForegroundColor Gray
+Write-Host '  Contact  kaihtladiant@gmail.com' -ForegroundColor DarkGray
 Write-Host ('  {0} ({1})  ·  {2} ports' -f $t, $ip, $ports.Count) -ForegroundColor DarkGray
 Write-Host ""
 foreach ($p in $ports) {

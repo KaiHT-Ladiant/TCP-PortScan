@@ -109,6 +109,9 @@ Full scan timing (ballpark):
  |_|\_\__,_||_|   |_| |_| |_|
          TCP PortScan
   ----------------------------------------------
+  Author     Kai_HT
+  Contact    kaihtladiant@gmail.com
+  ----------------------------------------------
   Target     scanme.nmap.org
   Address    45.33.32.156
   Scan       3 ports  ·  800ms  ·  80 threads
@@ -129,6 +132,13 @@ Full scan timing (ballpark):
 ## Requirements
 
 Windows PowerShell 5.1 or PowerShell 7. No extra modules.
+
+---
+
+## Author
+
+Kai_HT  
+Contact: [kaihtladiant@gmail.com](mailto:kaihtladiant@gmail.com)
 
 ---
 

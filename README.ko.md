@@ -104,6 +104,9 @@ powershell -ExecutionPolicy Bypass -File .\PortScan.ps1 example.com -Full
  |_|\_\__,_||_|   |_| |_| |_|
          TCP PortScan
   ----------------------------------------------
+  Author     Kai_HT
+  Contact    kaihtladiant@gmail.com
+  ----------------------------------------------
   Target     scanme.nmap.org
   Address    45.33.32.156
   Scan       3 ports  ·  800ms  ·  80 threads
@@ -123,6 +126,13 @@ powershell -ExecutionPolicy Bypass -File .\PortScan.ps1 example.com -Full
 ## 요구 사항
 
 Windows PowerShell 5.1 또는 PowerShell 7. 추가 모듈 없음.
+
+---
+
+## Author
+
+Kai_HT  
+문의: [kaihtladiant@gmail.com](mailto:kaihtladiant@gmail.com)
 
 ---
 
