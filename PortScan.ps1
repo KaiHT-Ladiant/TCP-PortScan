@@ -218,6 +218,16 @@ function Get-PortList {
     }
 }
 
+function Write-MetaLine {
+    param(
+        [string]$Key,
+        [string]$Value,
+        [ConsoleColor]$ValueColor = [ConsoleColor]::Gray
+    )
+    Write-Host ('  {0,-10}' -f $Key) -ForegroundColor DarkGray -NoNewline
+    Write-Host $Value -ForegroundColor $ValueColor
+}
+
 function Write-KaiHTMark {
     $logo = @'
   _  __      _     _   _ _____
@@ -349,8 +359,6 @@ $scanScript = {
 
                 $result.Banner = Read-AsciiBanner $stream 512
 
-                # Non-well-known (or silent) ports: try HTTP. Custom web apps
-                # often sit on 3000+/random high ports with no IANA name.
                 if ([string]::IsNullOrWhiteSpace($result.Banner) -and ($httpPorts -notcontains $Port)) {
                     try {
                         Send-HttpHead $stream $HostName
@@ -384,10 +392,13 @@ $scanHost = if ($resolved.Host) { $resolved.Host } else { $Target }
 Write-KaiHTMark
 $rule = '  ' + ('-' * 46)
 Write-Host $rule -ForegroundColor DarkGray
-Write-Host ('  {0,-10} {1}' -f 'Target', $Target) -ForegroundColor White
-Write-Host ('  {0,-10} {1}' -f 'Resolved', $scanHost) -ForegroundColor Gray
-Write-Host ('  {0,-10} {1}' -f 'Address', ($resolved.Addresses -join ', ')) -ForegroundColor Gray
-Write-Host ('  {0,-10} {1} ports  ·  {2}ms  ·  {3} threads' -f 'Scan', $portList.Count, $TimeoutMs, $Threads) -ForegroundColor Gray
+Write-MetaLine 'Author'  'Kai_HT' Cyan
+Write-MetaLine 'Contact' 'kaihtladiant@gmail.com' DarkCyan
+Write-Host $rule -ForegroundColor DarkGray
+Write-MetaLine 'Target'   $Target White
+Write-MetaLine 'Resolved' $scanHost
+Write-MetaLine 'Address'  ($resolved.Addresses -join ', ')
+Write-MetaLine 'Scan'     ('{0} ports  ·  {1}ms  ·  {2} threads' -f $portList.Count, $TimeoutMs, $Threads)
 Write-Host $rule -ForegroundColor DarkGray
 Write-Host ""
 
